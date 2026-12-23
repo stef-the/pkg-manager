@@ -44,7 +44,8 @@ $v = (Invoke-RestMethod https://api.github.com/repos/stef-the/pkg-manager/releas
 
 ### Package Managers
 
-Manage packages across nine package managers from a single interface:
+Detects and lists 15 package managers from a single interface (support varies by system; see
+[docs/SUPPORT_MATRIX.md](docs/SUPPORT_MATRIX.md)):
 
 - **brew** -- macOS (Homebrew)
 - **npm** -- Node.js (global packages)
@@ -55,8 +56,10 @@ Manage packages across nine package managers from a single interface:
 - **apt** -- Debian / Ubuntu / WSL
 - **flatpak** -- Linux
 - **snap** -- Linux
+- **nix**, **scoop**, **choco** (Chocolatey), **dnf**, **pacman**, **conda**
 
-Each adapter supports list, search, install, uninstall, update, and outdated operations.
+Each adapter aims to support list, search, install, uninstall, update, and outdated operations.
+Some do not yet work on every system; the support matrix says which.
 
 ### Interface
 
@@ -133,18 +136,15 @@ src-tauri/
 | `npm run test:watch`   | Run Vitest in watch mode                 |
 | `npm run test:e2e`     | Run Playwright end-to-end tests          |
 | `npm run lint`         | ESLint                                   |
+| `npm run test:coverage`| Unit tests with the coverage floor       |
+| `npm run gate`         | Everything CI runs, in one command       |
 | `npm run format`       | Prettier                                 |
 
 ## Contributing
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/my-feature`)
-3. Commit your changes (`git commit -m 'Add my feature'`)
-4. Push to the branch (`git push origin feature/my-feature`)
-5. Open a pull request
-
-Please make sure `npm run check`, `npm run lint`, and `npm run test` pass before submitting.
+See [CONTRIBUTING.md](CONTRIBUTING.md). The quality bar is in [CONSTRAINTS.md](CONSTRAINTS.md) and the
+open work is in the issue tracker. Security reports: [SECURITY.md](SECURITY.md).
 
 ## License
 
-[MIT](LICENSE)
+No licence has been chosen yet, so by default all rights are reserved. This is tracked in the issue tracker.

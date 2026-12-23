@@ -34,8 +34,12 @@ npm run test:watch   # Vitest watch mode
 npm run test:e2e     # Playwright end-to-end tests
 npm run check        # Svelte type checking
 npm run lint         # ESLint
-npm run format       # Prettier
+npm run format       # Prettier (does not format .svelte yet, see issues)
+npm run gate         # everything CI runs; run before every pull request
 ```
+
+Read `CONSTRAINTS.md` (the quality bar) and `CONTRIBUTING.md` before changing code. Never run the
+app's install/uninstall paths against real packages while testing: use fakes or read-only commands.
 
 ## Project structure
 
@@ -64,7 +68,7 @@ Each package manager should have its own adapter module in the Rust backend:
 - `apt` — Linux / WSL
 - `winget` — Windows
 - `npm` — Node.js packages (global)
-- Possibly: `cargo`, `pip`, `gh extensions`
+- also `cargo`, `pip`, `mas`, `flatpak`, `snap`, `nix`, `scoop`, `choco`, `dnf`, `pacman`, `conda` (15 in total)
 
 Each adapter implements a common trait: list, search, install, uninstall, update, outdated.
 
@@ -74,4 +78,4 @@ Each adapter implements a common trait: list, search, install, uninstall, update
 - Clean, minimal design — think linear.app aesthetic
 - System tray with quick actions
 - Launch minimized on startup (configurable)
-- Dark mode only
+- Dark and light themes (the Nord palette)

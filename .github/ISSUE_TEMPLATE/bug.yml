@@ -1,0 +1,22 @@
+name: Bug report
+description: Something does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: What did you expect instead? }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: App version, placeholder: v0.3.0 }
+    validations: { required: true }
+  - type: dropdown
+    id: os
+    attributes: { label: Operating system, options: [Windows, macOS, Linux] }
+    validations: { required: true }
+  - type: input
+    id: manager
+    attributes: { label: Package manager involved, placeholder: npm, winget, brew ... }
+  - type: textarea
+    id: logs
+    attributes: { label: Log excerpt, description: "Logs view in the app, or the log file. Remove anything private." }
