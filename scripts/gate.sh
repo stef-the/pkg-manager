@@ -27,6 +27,7 @@ npm run build
 step "npm audit (production dependencies, high or above)"
 npm audit --omit=dev --audit-level=high
 
+CLIPPY_MAX=${CLIPPY_MAX:-30} # warning lines on 2026-12-23: 22 macOS, 25 Linux, 30 Windows; may only go down
 CLIPPY_LOG=$(mktemp)
 trap 'rm -f "$CLIPPY_LOG"' EXIT
 
@@ -43,10 +44,11 @@ if rust_ready; then
   step "cargo fmt --check (measured, not enforced: see CONSTRAINTS.md)"
   (cd src-tauri && cargo fmt --check >/dev/null 2>&1 && echo "fmt clean" || echo "fmt: differences present (tracked, not failing)")
   step "cargo clippy (warnings must not exceed CLIPPY_MAX in scripts/gate.sh)"
-  (cd src-tauri && cargo clippy --locked --all-targets 2>&1 | tee "$CLIPPY_LOG" | tail -3)
+  (cd src-tauri && cargo clippy --locked --all-targets 2>&1 | tee "$CLIPPY_LOG" | tail -3 || true)
   n=$(grep -c '^warning' "$CLIPPY_LOG" || true)
-  echo "clippy warnings: $n (max ${CLIPPY_MAX:-unset})"
-  if [ -n "${CLIPPY_MAX:-}" ] && [ "$n" -gt "$CLIPPY_MAX" ]; then echo "clippy warnings above the floor"; exit 1; fi
+  echo "clippy warnings: $n (max $CLIPPY_MAX)"
+  if grep -q '^error' "$CLIPPY_LOG"; then echo 'clippy errors'; exit 1; fi
+  if [ "$n" -gt "$CLIPPY_MAX" ]; then echo "clippy warnings above the floor"; exit 1; fi
   step "cargo test"
   (cd src-tauri && cargo test --locked)
 else

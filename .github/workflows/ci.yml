@@ -66,14 +66,17 @@ jobs:
       - name: cargo test
         working-directory: src-tauri
         run: cargo test --locked
-      - name: cargo clippy (warning count is reported, not yet enforced)
+      - name: cargo clippy (warning lines may not exceed 30, the highest of the three systems on 2026-12-23)
         working-directory: src-tauri
         env:
           CARGO_TERM_COLOR: never
         shell: bash
         run: |
           cargo clippy --locked --all-targets 2>&1 | tee clippy.log || true
-          echo "clippy warnings: $(grep -c '^warning' clippy.log || true)" | tee -a "$GITHUB_STEP_SUMMARY"
+          n=$(grep -c '^warning' clippy.log || true)
+          echo "clippy warning lines: $n (max 30)" | tee -a "$GITHUB_STEP_SUMMARY"
+          ! grep -q '^error' clippy.log
+          [ "$n" -le 30 ]
       - name: cargo fmt (difference count is reported, not yet enforced)
         working-directory: src-tauri
         shell: bash
